@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["exercises/05-types/types.ts", "exercises/05-types/types.check.ts"],
+  "exclude": []
+}
