@@ -6,5 +6,5 @@ export function counter<T>(items: Iterable<T>): Map<T, number> {
 
 export function mostCommon<T>(items: Iterable<T>, n?: number): [T, number][] {
   const sorted = [...counter(items)].sort((a, b) => b[1] - a[1]);
-  return n === undefined ? sorted : sorted.slice(0, n);
+  return n === undefined ? sorted : sorted.slice(0, Math.max(0, n));
 }

@@ -34,4 +34,7 @@ describe("mostCommon", () => {
   it("n = 0 returns empty", () => {
     expect(mostCommon("abc", 0)).toEqual([]);
   });
+  it("negative n returns empty", () => {
+    expect(mostCommon("abc", -1)).toEqual([]);
+  });
 });
