@@ -13,23 +13,67 @@
  * overload signatures for range.
  */
 export function zip<A, B>(a: readonly A[], b: readonly B[]): [A, B][] {
-  throw new Error("TODO");
+  const res: [A, B][] = [];
+  const n = Math.min(a.length, b.length);
+  return Array.from({ length: n }, (_, i): [A, B] => [a[i]!, b[i]!]);
 }
 
 export function* enumerate<T>(items: Iterable<T>, start = 0): Generator<[number, T]> {
-  throw new Error("TODO");
+  let i = start;
+  for (const item of items) {
+    yield [i, item];
+    i++;
+  }
 }
 
 export function range(stop: number): Generator<number>;
 export function range(start: number, stop: number, step?: number): Generator<number>;
 export function* range(a: number, b?: number, step = 1): Generator<number> {
-  throw new Error("TODO");
+  if (step === 0) {
+    throw Error("step 0 is not allowed");
+  }
+
+  let stop = a;
+  let start = 0;
+  if (b !== undefined) {
+    start = a;
+    stop = b;
+  }
+  
+  if (step > 0) {
+    while (start < stop) {
+      yield start;
+      start += step;
+    }
+  } else {
+    while (start > stop) {
+      yield start;
+      start += step;
+    }
+  }
 }
 
 export function chunk<T>(arr: readonly T[], size: number): T[][] {
-  throw new Error("TODO");
+  if (size < 1) {
+    throw new Error("size < 1 not allowed");
+  }
+
+  let res: T[][] = [];
+  
+  let start = 0;
+  while (start < arr.length) {
+    res.push(arr.slice(start, start+size));
+    start += size;
+  }
+
+  return res;
 }
 
 export function pairwise<T>(arr: readonly T[]): [T, T][] {
-  throw new Error("TODO");
+
+  const res: [T, T][] = [];
+  for (let i=1; i<arr.length; i++) {
+    res.push([arr[i-1]!, arr[i]!])
+  }
+  return res;
 }

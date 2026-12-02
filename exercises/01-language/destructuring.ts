@@ -14,8 +14,8 @@ export interface Options {
   timeoutMs: number;
   verbose: boolean;
 }
-export function configure(opts: Partial<Options> = {}): Options {
-  throw new Error("TODO");
+export function configure({ retries = 3, timeoutMs = 1000, verbose = false }: Partial<Options> = {}): Options {
+  return { retries, timeoutMs, verbose };
 }
 
 /**
@@ -27,13 +27,14 @@ export interface UserLite {
   name: string;
   address?: { city?: string };
 }
-export function formatUser(user: UserLite): string {
-  throw new Error("TODO");
+export function formatUser({ name, address: { city = "unknown" } = {} }: UserLite): string {
+  return `${name} (${city})`
 }
 
 /** Array rest: first element (undefined if empty) and the remaining elements. */
 export function firstAndRest<T>(arr: readonly T[]): { first: T | undefined; rest: T[] } {
-  throw new Error("TODO");
+  const [first, ...rest] = arr;
+  return {first, rest}
 }
 
 /**
@@ -41,7 +42,11 @@ export function firstAndRest<T>(arr: readonly T[]): { first: T | undefined; rest
  * Throw if there is no "=". Hint: `const [k, ...rest] = s.split("=")`.
  */
 export function parseKeyValue(s: string): [string, string] {
-  throw new Error("TODO");
+  const [k = '', ...rest] = s.split("=");
+  if (rest.length === 0) {
+    throw new Error("no = found")
+  }
+  return [k, rest.join('=')];
 }
 
 /**
@@ -49,12 +54,15 @@ export function parseKeyValue(s: string): [string, string] {
  * and everything else is kept as-is. Use `{ id: userId, ...rest }`.
  */
 export function renameId<T extends { id: number }>(user: T): Omit<T, "id"> & { userId: number } {
-  throw new Error("TODO");
+  const {id: userId, ...rest} = user;
+  return {userId, ...rest};
 }
 
 /** Swap two array positions in a NEW array using destructuring assignment [a[i], a[j]] = [a[j], a[i]]. */
 export function swapAt<T>(arr: readonly T[], i: number, j: number): T[] {
-  throw new Error("TODO");
+  const out = [...arr];                       // new mutable copy; arr is never touched
+  [out[i], out[j]] = [out[j]!, out[i]!];      // swap via destructuring assignment
+  return out;
 }
 
 /**
@@ -70,11 +78,11 @@ export interface User {
   tags: string[];
 }
 export function birthday(user: User): User {
-  throw new Error("TODO"); // age + 1
+  return {...user, age: user.age+1}
 }
 export function moveTo(user: User, city: string): User {
-  throw new Error("TODO"); // change address.city only (keep zip)
+  return {...user, address: {...user.address, city}};
 }
 export function removeTag(user: User, tag: string): User {
-  throw new Error("TODO"); // new tags array without `tag`
+  return { ...user, tags: user.tags.filter((t) => t !== tag) };
 }

@@ -14,5 +14,18 @@ export function memoize<A extends unknown[], R>(
   fn: (...args: A) => R,
   keyFn: (...args: A) => string = (...args) => JSON.stringify(args),
 ): Memoized<A, R> {
-  throw new Error("TODO");
+  const cache: Map<string, R> = new Map<string, R>();
+
+  function wrapper(...args: A): R {
+    const k = keyFn(...args);
+    if (cache.has(k)) {
+      return cache.get(k) as R;
+    }
+    const result = fn(...args);
+    cache.set(k, result);
+    return result;
+  }
+
+  wrapper.cache = cache;
+  return wrapper;
 }
